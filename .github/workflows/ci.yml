@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  repository-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate documented layout
+        run: |
+          test -d firmware
+          test -d hardware
+          test -d desktop
+          test -d enclosure
+          test -d docs
+          test -d test
